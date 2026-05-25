@@ -71,5 +71,5 @@ Set `SEARCH_EMBEDDING_PROVIDER=none` to force the local hybrid retriever.
 ## Test
 
 ```bash
-python3 -m unittest
+python3 -m unittest discover -s tests
 ```
