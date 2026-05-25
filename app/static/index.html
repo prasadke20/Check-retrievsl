@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bilingual Product Search</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">English + Hindi retrieval</p>
+          <h1>Find products the way shoppers actually ask.</h1>
+          <p class="subtitle">
+            Search in English, Hindi, or a mix of both. The API combines bilingual product text,
+            translated aliases, typo-tolerant matching, and optional multilingual embeddings.
+          </p>
+        </div>
+        <div class="endpoint-card" aria-label="Search endpoint details">
+          <span>Available endpoint</span>
+          <code>POST /api/search</code>
+          <small>{ "query": "दौड़ने के जूते", "limit": 8 }</small>
+        </div>
+      </section>
+
+      <section class="search-panel" aria-labelledby="search-heading">
+        <div>
+          <h2 id="search-heading">What are you shopping for?</h2>
+          <p>Try “wireless headphones”, “प्रेशर कुकर”, “college laptop bag”, or “चेहरे की सनस्क्रीन”.</p>
+        </div>
+        <form id="search-form" class="search-form">
+          <input
+            id="query"
+            name="query"
+            type="search"
+            autocomplete="off"
+            placeholder="Search products in English or Hindi..."
+            aria-label="Product search query"
+          />
+          <button type="submit">Search</button>
+        </form>
+        <div class="chips" id="chips" aria-label="Example searches"></div>
+      </section>
+
+      <section class="status-row" aria-live="polite">
+        <div id="status">Loading featured products...</div>
+        <div id="model"></div>
+      </section>
+
+      <section id="results" class="grid" aria-label="Product results"></section>
+    </main>
+
+    <template id="product-card">
+      <article class="product-card">
+        <div class="product-card__image"></div>
+        <div class="product-card__content">
+          <div class="product-card__meta">
+            <span class="category"></span>
+            <span class="score"></span>
+          </div>
+          <h3></h3>
+          <p class="hindi-name"></p>
+          <p class="description"></p>
+          <div class="product-card__footer">
+            <strong class="price"></strong>
+            <span class="rating"></span>
+          </div>
+          <div class="reasons"></div>
+        </div>
+      </article>
+    </template>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
+
